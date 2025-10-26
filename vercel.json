@@ -1,0 +1,10 @@
+{
+  "name": "agentic-5a8e7063",
+  "builds": [
+    { "src": "vercel-frontend/**/*", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/assets/(.*)", "dest": "/vercel-frontend/assets/$1" },
+    { "src": "/(.*)", "dest": "/vercel-frontend/index.html" }
+  ]
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="fragments/layout :: content">
+    <div th:with="pageTitle=${cake.name}">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <img class="img-fluid rounded border" th:src="${cake.imagePath != null} ? @{/${cake.imagePath}} : @{/images/default-cake.png}" alt="Cake image">
+            </div>
+            <div class="col-md-6">
+                <h2 th:text="${cake.name}">Cake Name</h2>
+                <p class="text-muted">Flavor: <span th:text="${cake.flavor}">Chocolate</span></p>
+                <p class="lead fw-bold" th:text="${#numbers.formatDecimal(cake.price,1,'COMMA',2,'POINT')}">$0.00</p>
+                <p th:text="${cake.description}">Description</p>
+                <p>Size: <span th:text="${cake.size}">8 inch</span></p>
+                <p>Occasion: <span th:text="${cake.occasion}">Birthday</span></p>
+                <p>
+                    Rating: <span class="badge bg-warning text-dark" th:text="${cake.averageRating}">4.5</span>
+                </p>
+                <form th:action="@{/cart/add}" method="post" class="border rounded p-3">
+                    <input type="hidden" name="cakeId" th:value="${cake.id}">
+                    <div class="mb-3">
+                        <label class="form-label">Quantity</label>
+                        <input class="form-control" type="number" name="quantity" min="1" value="1">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message on cake</label>
+                        <input class="form-control" type="text" name="message" placeholder="Happy Birthday!">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Frosting preference</label>
+                        <input class="form-control" type="text" name="frosting" placeholder="Vanilla buttercream">
+                    </div>
+                    <button class="btn btn-primary" type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+        <section class="mt-5">
+            <h3 class="h5">Customer Reviews</h3>
+            <div th:if="${#lists.isEmpty(reviews)}" class="alert alert-light">No reviews yet. Be the first to leave one!</div>
+            <div class="list-group" th:each="review : ${reviews}">
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <strong th:text="${review.user.name}">Customer</strong>
+                        <span class="badge bg-warning text-dark" th:text="${review.rating} + ' / 5'">4 / 5</span>
+                    </div>
+                    <p class="mb-0" th:text="${review.comment}">Loved it!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</th:block>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="fragments/layout :: content">
+    <div th:with="pageTitle='My Orders'">
+        <h2 class="mb-4">Order History</h2>
+        <div th:if="${#lists.isEmpty(orders)}" class="alert alert-light">You have not placed any orders yet.</div>
+        <div class="accordion" id="ordersAccordion" th:if="${!#lists.isEmpty(orders)}">
+            <div class="accordion-item" th:each="order : ${orders}">
+                <h2 class="accordion-header" th:attr="id=${'heading' + order.id}">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            th:attr="data-bs-target=${'#collapse' + order.id}" aria-expanded="false"
+                            th:attrappend=" aria-controls=${'collapse' + order.id}">
+                        <div class="w-100">
+                            <div class="d-flex justify-content-between">
+                                <span>Order #<span th:text="${order.id}">1</span></span>
+                                <span th:text="${order.status}">PENDING</span>
+                            </div>
+                            <small class="text-muted" th:text="${#temporals.format(order.createdAt, 'MMM d, yyyy HH:mm')}">Date</small>
+                        </div>
+                    </button>
+                </h2>
+                <div class="accordion-collapse collapse" th:attr="id=${'collapse' + order.id}" th:attrappend=" aria-labelledby=${'heading' + order.id}" data-bs-parent="#ordersAccordion">
+                    <div class="accordion-body">
+                        <p><strong>Total:</strong> <span th:text="${#numbers.formatDecimal(order.totalAmount,1,'COMMA',2,'POINT')}">$0.00</span></p>
+                        <p><strong>Shipping Address:</strong> <span th:text="${order.shippingAddress}">Address</span></p>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                <tr>
+                                    <th>Cake</th>
+                                    <th>Qty</th>
+                                    <th>Message</th>
+                                    <th>Frosting</th>
+                                    <th>Price</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="item : ${order.items}">
+                                    <td th:text="${item.cake.name}">Cake</td>
+                                    <td th:text="${item.quantity}">1</td>
+                                    <td th:text="${item.message}">Message</td>
+                                    <td th:text="${item.frosting}">Frosting</td>
+                                    <td th:text="${#numbers.formatDecimal(item.price,1,'COMMA',2,'POINT')}">$0.00</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div th:if="${order.customDesignPath != null}">
+                            <p><strong>Custom Design:</strong></p>
+                            <img class="img-fluid rounded border" th:src="@{'/' + ${order.customDesignPath}}" alt="Custom design" style="max-width: 250px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+</html>

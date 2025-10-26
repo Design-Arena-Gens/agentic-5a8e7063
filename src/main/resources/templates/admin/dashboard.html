@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="fragments/layout :: content">
+    <div th:with="pageTitle='Admin Dashboard'">
+        <h1 class="mb-4">Dashboard</h1>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Orders</h5>
+                        <p class="display-6" th:text="${summary.orderCount}">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Revenue</h5>
+                        <p class="display-6" th:text="${#numbers.formatDecimal(summary.revenue,1,'COMMA',2,'POINT')}">$0.00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Customers</h5>
+                        <p class="display-6" th:text="${summary.customers}">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h2 class="h5">Recent Orders</h2>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="order : ${recentOrders}">
+                    <td th:text="${order.id}">1</td>
+                    <td th:text="${order.user.name}">Customer</td>
+                    <td th:text="${order.status}">PENDING</td>
+                    <td th:text="${#numbers.formatDecimal(order.totalAmount,1,'COMMA',2,'POINT')}">$0.00</td>
+                    <td th:text="${#temporals.format(order.createdAt, 'MMM d, yyyy HH:mm')}">Date</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</th:block>
+</html>

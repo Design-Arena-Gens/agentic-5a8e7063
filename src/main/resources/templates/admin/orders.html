@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="fragments/layout :: content">
+    <div th:with="pageTitle='Manage Orders'">
+        <h1 class="h3 mb-4">Orders</h1>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Placed</th>
+                    <th>Update</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.id}">1</td>
+                    <td>
+                        <div th:text="${order.user.name}">Customer</div>
+                        <small class="text-muted" th:text="${order.user.email}">email</small>
+                    </td>
+                    <td><span class="badge bg-secondary" th:text="${order.status}">PENDING</span></td>
+                    <td th:text="${#numbers.formatDecimal(order.totalAmount,1,'COMMA',2,'POINT')}">$0.00</td>
+                    <td th:text="${#temporals.format(order.createdAt, 'MMM d, yyyy HH:mm')}">Date</td>
+                    <td>
+                        <form th:action="@{'/admin/orders/' + ${order.id} + '/status'}" method="post" class="d-flex gap-2">
+                            <select class="form-select form-select-sm" name="status">
+                                <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}" th:selected="${status} == ${order.status}"></option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</th:block>
+</html>

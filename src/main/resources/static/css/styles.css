@@ -1,0 +1,31 @@
+body {
+    background-color: #faf9f7;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.card img {
+    object-fit: cover;
+    height: 220px;
+}
+
+.btn-primary {
+    background-color: #d63384;
+    border-color: #d63384;
+}
+
+.btn-primary:hover {
+    background-color: #c22574;
+    border-color: #c22574;
+}
+
+.badge.bg-warning.text-dark {
+    font-size: 0.85rem;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+}

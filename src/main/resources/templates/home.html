@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="fragments/layout :: content">
+    <div th:with="pageTitle='Cake Couture | Home'">
+        <section class="mb-5">
+            <div class="bg-light p-4 rounded-3 border">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="display-6">Celebrate With Cake Couture</h1>
+                        <p class="lead">Handcrafted cakes for every occasion with customizable designs delivered to your door.</p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <a class="btn btn-primary btn-lg" href="#cakes">Explore Cakes</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="h4 mb-3">Featured Cakes</h2>
+            <div class="row g-3">
+                <div class="col-md-3" th:each="cake : ${featuredCakes}">
+                    <div class="card h-100 shadow-sm">
+                        <img th:src="${cake.imagePath != null} ? @{/${cake.imagePath}} : @{/images/default-cake.png}" class="card-img-top" alt="Cake image">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${cake.name}">Chocolate Cake</h5>
+                            <p class="card-text small text-muted" th:text="${cake.occasion}">Occasion</p>
+                            <p class="fw-bold" th:text="${#numbers.formatDecimal(cake.price,1,'COMMA',2,'POINT')}">$40.00</p>
+                            <a class="btn btn-outline-primary btn-sm" th:href="@{'/cakes/' + ${cake.id}}">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5" id="cakes">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0">Browse Cakes</h2>
+                <form class="d-flex" method="get" th:action="@{/}">
+                    <input class="form-control me-2" type="search" placeholder="Search" name="query" th:value="${filter.query}">
+                    <button class="btn btn-outline-secondary" type="submit">Search</button>
+                </form>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-3">
+                    <label class="form-label">Flavor</label>
+                    <input class="form-control" type="text" name="flavor" form="filters" th:value="${filter.flavor}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Occasion</label>
+                    <input class="form-control" type="text" name="occasion" form="filters" th:value="${filter.occasion}">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Min Price</label>
+                    <input class="form-control" type="number" name="minPrice" step="0.01" form="filters" th:value="${filter.minPrice}">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Max Price</label>
+                    <input class="form-control" type="number" name="maxPrice" step="0.01" form="filters" th:value="${filter.maxPrice}">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Sort</label>
+                    <select class="form-select" name="sort" form="filters" th:value="${filter.sort}">
+                        <option value="">Default</option>
+                        <option value="priceAsc">Price: Low to High</option>
+                        <option value="priceDesc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+            <form id="filters" method="get" th:action="@{/}" class="mb-3">
+                <button class="btn btn-primary" type="submit">Apply Filters</button>
+                <a class="btn btn-outline-secondary" th:href="@{/}">Reset</a>
+            </form>
+            <div class="row g-3">
+                <div class="col-md-4" th:each="cake : ${cakes}">
+                    <div class="card h-100 shadow-sm">
+                        <img th:src="${cake.imagePath != null} ? @{/${cake.imagePath}} : @{/images/default-cake.png}" class="card-img-top" alt="Cake image">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title" th:text="${cake.name}">Cake Name</h5>
+                            <p class="card-text small" th:text="${cake.description}">Description</p>
+                            <div class="mt-auto">
+                                <p class="fw-bold mb-1" th:text="${#numbers.formatDecimal(cake.price,1,'COMMA',2,'POINT')}">$0.00</p>
+                                <a class="btn btn-primary btn-sm" th:href="@{'/cakes/' + ${cake.id}}">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="mt-4" th:if="${cakes.totalPages} > 1">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item" th:classappend="${cakes.first}? 'disabled'">
+                        <a class="page-link" th:href="@{|/?page=${cakes.number - 1}|}">Previous</a>
+                    </li>
+                    <li class="page-item" th:each="i : ${#numbers.sequence(0, cakes.totalPages - 1)}"
+                        th:classappend="${i} == ${cakes.number} ? 'active'">
+                        <a class="page-link" th:text="${i + 1}" th:href="@{|/?page=${i}|}">1</a>
+                    </li>
+                    <li class="page-item" th:classappend="${cakes.last}? 'disabled'">
+                        <a class="page-link" th:href="@{|/?page=${cakes.number + 1}|}">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+    </div>
+</th:block>
+</html>

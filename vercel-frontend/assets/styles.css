@@ -1,0 +1,44 @@
+:root {
+  --pink: #d63384;
+  --purple: #6f42c1;
+  --blue: #0d6efd;
+}
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: #fff;
+}
+.hero-image {
+  max-width: 100%;
+  object-fit: cover;
+}
+.bg-gradient-pink {
+  background: linear-gradient(135deg, #d63384, #f77eb6);
+}
+.bg-gradient-blue {
+  background: linear-gradient(135deg, #0d6efd, #3f8cff);
+}
+.bg-gradient-purple {
+  background: linear-gradient(135deg, #6f42c1, #9b6dff);
+}
+.card-title {
+  letter-spacing: .08em;
+}
+#cakeGrid .card {
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+#cakeGrid img {
+  height: 200px;
+  object-fit: cover;
+}
+.badge-status {
+  padding: .35rem .65rem;
+  border-radius: 999px;
+  font-size: .75rem;
+}
+table td, table th {
+  vertical-align: middle;
+}
+@media (max-width: 768px) {
+  .display-5 { font-size: 2.2rem; }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="fragments/layout :: content">
+    <div th:with="pageTitle=${'Order #' + order.id}">
+        <h2>Order #<span th:text="${order.id}">1</span></h2>
+        <p>Status: <span class="badge bg-info text-dark" th:text="${order.status}">PENDING</span></p>
+        <p>Total: <strong th:text="${#numbers.formatDecimal(order.totalAmount,1,'COMMA',2,'POINT')}">$0.00</strong></p>
+        <p>Shipping Address: <span th:text="${order.shippingAddress}">Address</span></p>
+        <p>Special Instructions: <span th:text="${order.specialInstructions}">None</span></p>
+        <div th:if="${order.customDesignPath != null}" class="mb-3">
+            <p>Custom Design:</p>
+            <img class="img-fluid rounded border" th:src="@{'/' + ${order.customDesignPath}}" alt="Custom design" style="max-width: 300px;">
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Cake</th>
+                    <th>Quantity</th>
+                    <th>Message</th>
+                    <th>Frosting</th>
+                    <th>Price</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${order.items}">
+                    <td th:text="${item.cake.name}">Cake</td>
+                    <td th:text="${item.quantity}">1</td>
+                    <td th:text="${item.message}">Message</td>
+                    <td th:text="${item.frosting}">Frosting</td>
+                    <td th:text="${#numbers.formatDecimal(item.price,1,'COMMA',2,'POINT')}">$0.00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <a class="btn btn-secondary" th:href="@{/orders}">Back to Orders</a>
+    </div>
+</th:block>
+</html>
